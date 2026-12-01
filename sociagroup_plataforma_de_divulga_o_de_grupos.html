@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+
+
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SociaGroup — Descubra e Divulgue os Melhores Grupos e Comunidades</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração Tailwind Customizada -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#0A1128',
+                        },
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'scale-in': 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Customizado para Motion, Scrollbar e Glassmorphism -->
+    <style>
+        body {
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Efeito de vidro sutil no header */
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animação fluida estilo Framer Motion nos cards */
+        .group-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
+        }
+        .group-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Esconder scrollbar horizontal em filtros mobile mantendo rolagem */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Padrão de pontos decorativo no Hero */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ==================== NAVBAR PROFISSIONAL ==================== -->
+    <header class="sticky top-0 z-40 w-full glass-nav bg-white/85 dark:bg-navy-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Logo SociaGroup -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-navy-900 flex items-center justify-center text-white shadow-lg shadow-brand-600/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 dark:text-white">
+                            Socia<span class="text-brand-600 dark:text-brand-500">Group</span>
+                        </span>
+                        <span class="text-[10px] font-medium uppercase tracking-widest text-slate-400 hidden sm:block">Comunidades & Redes</span>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#explorar" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Explorar Grupos</a>
+                    <a href="#categorias" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Categorias</a>
+                    <a href="#notificacoes" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5">
+                        Alertas
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                    </a>
+                </nav>
+
+                <!-- Ações Direita: Divulgar, Tema Light/Dark, Perfil -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Botão Divulgar Grupo -->
+                    <button onclick="openPublishModal()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Divulgar Grupo</span>
+                        <span class="sm:hidden">Divulgar</span>
+                    </button>
+
+                    <!-- Toggle Tema Light / Dark -->
+                    <button id="themeToggle" aria-label="Alternar tema" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer">
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- Menu de Perfil Pessoal -->
+                    <div class="relative" id="profileDropdownContainer">
+                        <button onclick="toggleProfileDropdown()" class="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-all cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" 
+                                 onerror="this.src='https://placehold.co/100x100/2563EB/FFFFFF?text=MS'"
+                                 alt="Avatar Mariana Silva" class="w-8 h-8 rounded-lg object-cover">
+                            <span class="hidden lg:block text-sm font-semibold text-slate-700 dark:text-slate-200">Mariana</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+
+                        <!-- Dropdown Perfil -->
+                        <div id="profileDropdown" class="hidden absolute right-0 mt-2.5 w-64 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-xl py-2 z-50 animate-scale-in">
+                            <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+                                <p class="text-sm font-bold text-navy-900 dark:text-white">Mariana Silva</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">@mariana.dev • Membro Pro</p>
+                            </div>
+                            <div class="py-1.5">
+                                <button onclick="openUserProfile('Mariana Silva')" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-navy-800 hover:text-brand-600 flex items-center gap-2.5 transition-colors">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                    Meu Perfil Pessoal
+                                </button>
+                                <button onclick="filterBySaved()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-navy-800 hover:text-brand-600 flex items-center justify-between transition-colors">
+                                    <span class="flex items-center gap-2.5">
+                                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                                        Grupos Salvos
+                                    </span>
+                                    <span id="savedCountBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-brand-100 dark:bg-brand-600/30 text-brand-700 dark:text-brand-300">2</span>
+                                </button>
+                                <button onclick="openPublishModal()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-navy-800 hover:text-brand-600 flex items-center gap-2.5 transition-colors">
+                                    <i data-lucide="plus-square" class="w-4 h-4"></i>
+                                    Publicar Novo Grupo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-grid-pattern pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/70 dark:border-slate-800/70">
+        <!-- Efeitos de luz azul de fundo -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-600/15 dark:bg-brand-500/15 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge Superior -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-navy-800/90 border border-brand-200 dark:border-slate-700 text-brand-700 dark:text-brand-400 text-xs sm:text-sm font-semibold mb-6 animate-fade-in-up">
+                <span class="flex h-2 w-2 rounded-full bg-brand-600"></span>
+                +4.800 comunidades verificadas e ativas hoje
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-navy-900 dark:text-white max-w-4xl mx-auto leading-[1.15] mb-6 animate-fade-in-up">
+                Conecte-se às melhores <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-400">comunidades e grupos</span> em um só lugar.
+            </h1>
+
+            <!-- Subtítulo -->
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up">
+                Encontre grupos ativos no WhatsApp, canais no Telegram, servidores no Discord e comunidades no Facebook — ou divulgue o seu grupo gratuitamente para milhares de pessoas.
+            </p>
+
+            <!-- Barra de Busca em Tempo Real -->
+            <div class="max-w-2xl mx-auto mb-8 animate-fade-in-up">
+                <div class="relative flex items-center bg-white dark:bg-navy-900 rounded-2xl shadow-xl shadow-navy-900/5 dark:shadow-black/30 border border-slate-200 dark:border-slate-700 p-2 focus-within:border-brand-600 dark:focus-within:border-brand-500 transition-all">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-3 mr-2 shrink-0"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar por nome, assunto, tecnologia, ofertas, futebol..." 
+                        class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none py-2"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 mr-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <a href="#explorar" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500 text-white text-sm font-semibold transition-colors shrink-0">
+                        Explorar
+                    </a>
+                </div>
+            </div>
+
+            <!-- Badges de Plataformas Destaque -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 animate-fade-in-up">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Plataformas:</span>
+                <button onclick="quickPlatformFilter('WhatsApp')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> WhatsApp
+                </button>
+                <button onclick="quickPlatformFilter('Telegram')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span> Telegram
+                </button>
+                <button onclick="quickPlatformFilter('Discord')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Discord
+                </button>
+                <button onclick="quickPlatformFilter('Facebook')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-blue-600 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span> Facebook
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTRAGEM AVANÇADA & LISTAGEM ==================== -->
+    <main id="explorar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Painel de Filtros -->
+        <div id="categorias" class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+                
+                <!-- Filtro por Plataforma -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Plataforma:</span>
+                    <button data-platform="Todos" class="platform-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all shrink-0 cursor-pointer">
+                        Todos
+                    </button>
+                    <button data-platform="WhatsApp" class="platform-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                        WhatsApp
+                    </button>
+                    <button data-platform="Telegram" class="platform-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                        Telegram
+                    </button>
+                    <button data-platform="Discord" class="platform-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                        Discord
+                    </button>
+                    <button data-platform="Facebook" class="platform-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                        Facebook
+                    </button>
+                </div>
+
+                <!-- Ordenação & Contador -->
+                <div class="flex items-center justify-between sm:justify-end gap-3">
+                    <span id="resultsCounter" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Exibindo 9 grupos
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-400"></i>
+                        <select id="sortSelect" class="bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 border border-transparent focus:border-brand-600 focus:outline-none cursor-pointer">
+                            <option value="recent">Mais recentes</option>
+                            <option value="views">Mais visualizados</option>
+                            <option value="comments">Mais comentados</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtro por Categoria -->
+            <div class="pt-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Categoria:</span>
+                <button data-category="Todos" class="category-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 dark:bg-brand-600 text-white transition-all shrink-0 cursor-pointer">
+                    Todas Categorias
+                </button>
+                <button data-category="Tecnologia & Dev" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    💻 Tecnologia & Dev
+                </button>
+                <button data-category="Negócios & Empreendedorismo" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    🚀 Negócios & Empreendedorismo
+                </button>
+                <button data-category="Futebol & Esportes" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    ⚽ Futebol & Esportes
+                </button>
+                <button data-category="Games" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    🎮 Games
+                </button>
+                <button data-category="Educação" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    📚 Educação
+                </button>
+                <button data-category="Vendas & Ofertas" class="category-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 cursor-pointer">
+                    🏷️ Vendas & Ofertas
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Cards de Grupos -->
+        <div id="groupsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injetados dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Estado Vazio (quando nenhum filtro corresponde) -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <div class="w-16 h-16 rounded-2xl bg-brand-50 dark:bg-navy-800 text-brand-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-navy-900 dark:text-white mb-2">Nenhum grupo encontrado</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
+                Não encontramos comunidades com os filtros selecionados. Tente limpar a busca ou explorar outras categorias.
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-all cursor-pointer">
+                Limpar todos os filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== SEÇÃO DE NOTIFICAÇÕES / ALERTAS ==================== -->
+    <section id="notificacoes" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-700 text-white shadow-2xl shadow-navy-950/30 border border-brand-500/20 p-8 sm:p-12 lg:p-16">
+            
+            <!-- Elementos decorativos de fundo -->
+            <div class="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full bg-brand-500/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-blue-400/10 blur-3xl"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-200 text-xs font-semibold">
+                        <i data-lucide="bell-ring" class="w-4 h-4 text-brand-400"></i>
+                        Alertas Inteligentes em Tempo Real
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                        Seja o primeiro a entrar nos <span class="text-blue-300">novos grupos</span> da plataforma!
+                    </h2>
+                    <p class="text-blue-100/80 text-sm sm:text-base leading-relaxed">
+                        Grupos exclusivos costumam atingir o limite de membros rápido. Cadastre seu e-mail ou WhatsApp, escolha seus temas favoritos e receba um aviso assim que uma nova comunidade for publicada.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-blue-200">
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Sem spam</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Links verificados</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Cancele quando quiser</span>
+                    </div>
+                </div>
+
+                <!-- Coluna Formulário de Inscrição -->
+                <div class="lg:col-span-6">
+                    <form id="notifyForm" onsubmit="handleNotificationSubmit(event)" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 space-y-5">
+                        
+                        <!-- Seletor Canal: E-mail ou WhatsApp -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-2">Onde deseja receber os alertas?</label>
+                            <div class="grid grid-cols-2 gap-2.5 p-1 rounded-xl bg-navy-950/60 border border-white/10">
+                                <button type="button" id="channelEmailBtn" onclick="setNotifyChannel('email')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> E-mail
+                                </button>
+                                <button type="button" id="channelWhatsappBtn" onclick="setNotifyChannel('whatsapp')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Input E-mail / WhatsApp -->
+                        <div>
+                            <label id="notifyInputLabel" for="notifyContactInput" class="block text-xs font-semibold text-blue-100 mb-1.5">Seu melhor e-mail</label>
+                            <div class="relative">
+                                <input 
+                                    type="email" 
+                                    id="notifyContactInput" 
+                                    required
+                                    placeholder="voce@exemplo.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950/70 border border-white/20 text-white placeholder-blue-300/50 text-sm focus:outline-none focus:border-blue-400 transition-all"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Categorias de Interesse -->
+                        <div>
+                            <label class="block text-xs font-semibold text-blue-100 mb-2">Categorias de interesse:</label>
+                            <div class="flex flex-wrap gap-2" id="notifyCategories">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Tecnologia & Dev" checked class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        💻 Tecnologia
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Negócios & Empreendedorismo" checked class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        🚀 Negócios
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Vendas & Ofertas" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        🏷️ Ofertas
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Games" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        🎮 Games
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Futebol & Esportes" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        ⚽ Esportes
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Educação" class="peer sr-only">
+                                    <span class="inline-block px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-blue-100 border border-white/15 peer-checked:bg-brand-500 peer-checked:text-white peer-checked:border-brand-400 transition-all">
+                                        📚 Educação
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Botão Submit -->
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-white hover:bg-blue-50 text-navy-950 font-bold text-sm shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="bell" class="w-4 h-4 text-brand-600"></i>
+                            Ativar Notificações de Novos Grupos
+                        </button>
+
+                        <!-- Feedback de Sucesso -->
+                        <div id="notifySuccessBanner" class="hidden p-4 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm flex items-start gap-3 animate-scale-in">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-white">Inscrição confirmada com sucesso!</p>
+                                <p id="notifySuccessDetail" class="text-emerald-200 mt-0.5">Você receberá notificações assim que novos grupos forem publicados.</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER PROFISSIONAL ==================== -->
+    <footer class="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-slate-800/80 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-100 dark:border-slate-800/80">
+                
+                <!-- Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-navy-900 flex items-center justify-center text-white">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-navy-900 dark:text-white">
+                            Socia<span class="text-brand-600">Group</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        A maior plataforma de descoberta e divulgação de grupos verificados para WhatsApp, Telegram, Discord e Facebook.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Github" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plataformas -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-navy-900 dark:text-white mb-4">Plataformas</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li><button onclick="quickPlatformFilter('WhatsApp')" class="hover:text-brand-600 transition-colors">Grupos de WhatsApp</button></li>
+                        <li><button onclick="quickPlatformFilter('Telegram')" class="hover:text-brand-600 transition-colors">Canais do Telegram</button></li>
+                        <li><button onclick="quickPlatformFilter('Discord')" class="hover:text-brand-600 transition-colors">Servidores Discord</button></li>
+                        <li><button onclick="quickPlatformFilter('Facebook')" class="hover:text-brand-600 transition-colors">Comunidades Facebook</button></li>
+                    </ul>
+                </div>
+
+                <!-- Categorias Populares -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-navy-900 dark:text-white mb-4">Categorias</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li><button onclick="quickCategoryFilter('Tecnologia & Dev')" class="hover:text-brand-600 transition-colors">Tecnologia & Programação</button></li>
+                        <li><button onclick="quickCategoryFilter('Negócios & Empreendedorismo')" class="hover:text-brand-600 transition-colors">Negócios & Networking</button></li>
+                        <li><button onclick="quickCategoryFilter('Vendas & Ofertas')" class="hover:text-brand-600 transition-colors">Promoções & Cupons</button></li>
+                        <li><button onclick="quickCategoryFilter('Futebol & Esportes')" class="hover:text-brand-600 transition-colors">Futebol & Esportes</button></li>
+                    </ul>
+                </div>
+
+                <!-- Institucional -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-navy-900 dark:text-white mb-4">Comunidade</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li><button onclick="openPublishModal()" class="hover:text-brand-600 transition-colors">Divulgar meu Grupo</button></li>
+                        <li><a href="#notificacoes" class="hover:text-brand-600 transition-colors">Alertas de Novos Grupos</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">Diretrizes de Segurança</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">Termos & Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p>© 2026 SociaGroup. Todos os direitos reservados.</p>
+                <p>Feito para conectar pessoas e comunidades reais.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: DIVULGAR NOVO GRUPO ==================== -->
+    <div id="publishModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-scale-in">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-600/10 text-brand-600 flex items-center justify-center">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 dark:text-white">Divulgar Novo Grupo</h3>
+                </div>
+                <button onclick="closeModal('publishModal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="publishGroupForm" onsubmit="handlePublishGroup(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nome do Grupo *</label>
+                    <input type="text" id="newGroupName" required placeholder="Ex: Devs FullStack Brasil 2026" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Plataforma *</label>
+                        <select id="newGroupPlatform" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600">
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Telegram">Telegram</option>
+                            <option value="Discord">Discord</option>
+                            <option value="Facebook">Facebook</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Categoria *</label>
+                        <select id="newGroupCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600">
+                            <option value="Tecnologia & Dev">Tecnologia & Dev</option>
+                            <option value="Negócios & Empreendedorismo">Negócios & Empreendedorismo</option>
+                            <option value="Futebol & Esportes">Futebol & Esportes</option>
+                            <option value="Games">Games</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Vendas & Ofertas">Vendas & Ofertas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Emoji / Ícone do Grupo</label>
+                    <div class="flex gap-2" id="emojiPicker">
+                        <button type="button" onclick="selectEmoji(this, '🚀')" class="emoji-opt active w-10 h-10 rounded-xl bg-brand-600 text-white text-lg flex items-center justify-center cursor-pointer">🚀</button>
+                        <button type="button" onclick="selectEmoji(this, '💻')" class="emoji-opt w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 text-lg flex items-center justify-center cursor-pointer">💻</button>
+                        <button type="button" onclick="selectEmoji(this, '⚽')" class="emoji-opt w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 text-lg flex items-center justify-center cursor-pointer">⚽</button>
+                        <button type="button" onclick="selectEmoji(this, '🎮')" class="emoji-opt w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 text-lg flex items-center justify-center cursor-pointer">🎮</button>
+                        <button type="button" onclick="selectEmoji(this, '🔥')" class="emoji-opt w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 text-lg flex items-center justify-center cursor-pointer">🔥</button>
+                        <button type="button" onclick="selectEmoji(this, '📚')" class="emoji-opt w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 text-lg flex items-center justify-center cursor-pointer">📚</button>
+                    </div>
+                    <input type="hidden" id="newGroupEmoji" value="🚀">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Link de Convite *</label>
+                    <input type="url" id="newGroupLink" required placeholder="https://chat.whatsapp.com/..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Descrição Objetiva *</label>
+                    <textarea id="newGroupDesc" rows="3" required maxlength="160" placeholder="Descreva as regras e o propósito da sua comunidade..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeModal('publishModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg shadow-brand-600/25 transition-all cursor-pointer">
+                        Publicar Agora
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: COMENTÁRIOS DO GRUPO ==================== -->
+    <div id="commentsModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-scale-in">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Comunidade & Feedback</span>
+                    <h3 id="commentsModalTitle" class="font-display font-bold text-lg text-navy-900 dark:text-white mt-0.5">Nome do Grupo</h3>
+                </div>
+                <button onclick="closeModal('commentsModal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Comentários -->
+            <div id="commentsList" class="my-4 max-h-72 overflow-y-auto space-y-3 pr-1">
+                <!-- Comentários inseridos via JS -->
+            </div>
+
+            <!-- Formulário Novo Comentário -->
+            <form onsubmit="handleAddComment(event)" class="pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+                <input type="text" id="newCommentInput" required placeholder="Escreva sua avaliação ou dúvida sobre o grupo..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-600">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Enviar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: PERFIL PESSOAL DO CRIADOR ==================== -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full overflow-hidden shadow-2xl animate-scale-in">
+            <!-- Capa Azul Marinho -->
+            <div class="h-24 bg-gradient-to-r from-navy-950 via-navy-800 to-brand-600 relative">
+                <button onclick="closeModal('profileModal')" class="absolute top-3 right-3 p-2 rounded-xl bg-black/30 text-white hover:bg-black/50 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="px-6 pb-6">
+                <!-- Avatar -->
+                <div class="-mt-12 mb-3 flex items-end justify-between">
+                    <img id="profileModalAvatar" src="" alt="Avatar" class="w-20 h-20 rounded-2xl border-4 border-white dark:border-navy-900 object-cover shadow-md">
+                    <span class="px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-300 text-xs font-bold flex items-center gap-1">
+                        <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Curador Verificado
+                    </span>
+                </div>
+
+                <h3 id="profileModalName" class="font-display font-bold text-xl text-navy-900 dark:text-white">Nome do Usuário</h3>
+                <p id="profileModalRole" class="text-xs font-medium text-brand-600 dark:text-brand-400 mb-3">Administrador de Comunidades</p>
+                <p id="profileModalBio" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                    Bio do usuário...
+                </p>
+
+                <!-- Estatísticas -->
+                <div class="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-100 dark:border-slate-800 text-center mb-5">
+                    <div>
+                        <p id="profileStatGroups" class="font-display font-extrabold text-lg text-navy-900 dark:text-white">4</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Grupos</p>
+                    </div>
+                    <div>
+                        <p id="profileStatViews" class="font-display font-extrabold text-lg text-brand-600">48.2k</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Visualizações</p>
+                    </div>
+                    <div>
+                        <p id="profileStatRating" class="font-display font-extrabold text-lg text-emerald-600">4.9 ★</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Reputação</p>
+                    </div>
+                </div>
+
+                <!-- Grupos publicados por este perfil -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Comunidades Publicadas</h4>
+                    <div id="profileUserGroups" class="space-y-2 max-h-40 overflow-y-auto">
+                        <!-- Lista via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: JUNTAR-SE AO GRUPO ==================== -->
+    <div id="joinModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 sm:p-7 text-center shadow-2xl animate-scale-in">
+            <div id="joinModalIcon" class="w-16 h-16 rounded-2xl bg-brand-600/10 text-3xl flex items-center justify-center mx-auto mb-4">
+                🚀
+            </div>
+            <span id="joinModalPlatform" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mb-2">WhatsApp</span>
+            <h3 id="joinModalTitle" class="font-display font-bold text-xl text-navy-900 dark:text-white mb-2">Nome do Grupo</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                Link de convite verificado pela equipe SociaGroup. Respeite as regras da comunidade ao entrar!
+            </p>
+
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 mb-5">
+                <input type="text" id="joinModalLinkInput" readonly value="https://chat.whatsapp.com/convite" class="w-full bg-transparent text-xs font-mono text-slate-600 dark:text-slate-300 focus:outline-none">
+                <button onclick="copyInviteLink()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 text-xs font-bold text-brand-600 shadow-sm hover:bg-brand-50 transition-colors shrink-0 cursor-pointer">
+                    Copiar
+                </button>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeModal('joinModal')" class="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 transition-colors cursor-pointer">
+                    Fechar
+                </button>
+                <a id="joinModalDirectBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="closeModal('joinModal')" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                    Abrir App
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Flutuante -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-navy-900 dark:bg-white text-white dark:text-navy-950 text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 animate-fade-in-up">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Ação concluída!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script>
+        // 1. DADOS INICIAIS DOS PERFIS E GRUPOS (9+ Grupos Realistas)
+        const usersData = {
+            "Mariana Silva": {
+                role: "Engenheira de Software & Tech Lead",
+                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+                bio: "Apaixonada por desenvolvimento web, arquitetura cloud e comunidades open-source. Modero grupos de tecnologia desde 2021.",
+                rating: "4.9 ★"
+            },
+            "Lucas Mendes": {
+                role: "Empreendedor Digital & Investidor",
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+                bio: "Fundador de 2 startups SaaS. Compartilho networking diário, vagas remotas e insights sobre crescimento de negócios.",
+                rating: "4.8 ★"
+            },
+            "Rafael Costa": {
+                role: "Analista Esportivo & Criador",
+                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+                bio: "Cobertura em tempo real do Brasileirão, Champions League e mercado da bola com resenha saudável.",
+                rating: "5.0 ★"
+            },
+            "Camila Rocha": {
+                role: "Caçadora de Ofertas & E-commerce",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+                bio: "Monitoro bugs de preços, cupons verificados e promoções relâmpago nas maiores lojas do Brasil.",
+                rating: "4.9 ★"
+            },
+            "Pedro Henrique": {
+                role: "Pro Player & Streamer",
+                avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80",
+                bio: "Organizador de campeonatos amadores de Valorant, CS2 e EA FC. Sempre montando squad fechado!",
+                rating: "4.7 ★"
+            },
+            "Beatriz Almeida": {
+                role: "Professora & Mentora de Concursos",
+                avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
+                bio: "Compartilhando materiais gratuitos, mapas mentais, cronogramas de estudo e dicas de inglês.",
+                rating: "5.0 ★"
+            }
+        };
+
+        let groupsData = [
+            {
+                id: 1,
+                name: "Devs FullStack & IA Brasil",
+                platform: "WhatsApp",
+                category: "Tecnologia & Dev",
+                emoji: "💻",
+                colorBg: "from-emerald-500 to-teal-700",
+                description: "Comunidade ativa para desenvolvedores React, Node, Python e Inteligência Artificial. Vagas diárias e code review.",
+                views: 18420,
+                author: "Mariana Silva",
+                link: "https://chat.whatsapp.com/devs-fullstack-br",
+                saved: true,
+                createdAt: 9,
+                comments: [
+                    { user: "Carlos Eduardo", text: "Melhor grupo de dev que já participei, zero spam e muita ajuda!", time: "Há 2 horas" },
+                    { user: "Ana Paula", text: "Consegui minha vaga Júnior através de um link postado aqui.", time: "Ontem" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Networking & Startups SaaS",
+                platform: "Telegram",
+                category: "Negócios & Empreendedorismo",
+                emoji: "🚀",
+                colorBg: "from-sky-500 to-blue-700",
+                description: "Canal exclusivo para fundadores, gestores de tráfego e empreendedores digitais trocarem experiências e parcerias.",
+                views: 14250,
+                author: "Lucas Mendes",
+                link: "https://t.me/networking_startups_br",
+                saved: false,
+                createdAt: 8,
+                comments: [
+                    { user: "Fernanda Lima", text: "Conteúdo de altíssimo nível sobre validação de MVP.", time: "Há 5 horas" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Bug de Preços & Cupons Tech",
+                platform: "Telegram",
+                category: "Vendas & Ofertas",
+                emoji: "🏷️",
+                colorBg: "from-amber-500 to-orange-600",
+                description: "Alertas instantâneos de promoções em hardware, smartphones, notebooks e eletrodomésticos com cupons reais.",
+                views: 32900,
+                author: "Camila Rocha",
+                link: "https://t.me/ofertas_tech_oficial",
+                saved: true,
+                createdAt: 7,
+                comments: [
+                    { user: "Rodrigo Alves", text: "Peguei um monitor 144Hz pela metade do preço ontem!", time: "Há 1 hora" },
+                    { user: "Juliana Martins", text: "Notificações super rápidas, recomendo demais.", time: "Há 3 dias" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Resenha Futebol Clube 24/7",
+                platform: "WhatsApp",
+                category: "Futebol & Esportes",
+                emoji: "⚽",
+                colorBg: "from-green-600 to-emerald-800",
+                description: "Acompanhe escalações, gols em tempo real, mercado da bola e debates sobre o Brasileirão e Champions League.",
+                views: 21500,
+                author: "Rafael Costa",
+                link: "https://chat.whatsapp.com/resenha-futebol-24h",
+                saved: false,
+                createdAt: 6,
+                comments: [
+                    { user: "Marcos Vinícius", text: "Moderação excelente, resenha respeitosa em dia de clássico.", time: "Há 4 horas" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Arena FPS & Squad Ranked",
+                platform: "Discord",
+                category: "Games",
+                emoji: "🎮",
+                colorBg: "from-indigo-500 to-purple-700",
+                description: "Servidor organizado com salas de voz de baixa latência para Valorant, CS2, Warzone e torneios semanais.",
+                views: 15800,
+                author: "Pedro Henrique",
+                link: "https://discord.gg/arena-fps-brasil",
+                saved: false,
+                createdAt: 5,
+                comments: [
+                    { user: "Gabriel Souza", text: "Sempre tem gente online de madrugada pra fechar time.", time: "Ontem" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Inglês na Prática & Conversação",
+                platform: "WhatsApp",
+                category: "Educação",
+                emoji: "📚",
+                colorBg: "from-blue-600 to-navy-900",
+                description: "Pratique inglês diariamente por áudios e textos com estudantes e professores nativos. Todos os níveis são bem-vindos!",
+                views: 11340,
+                author: "Beatriz Almeida",
+                link: "https://chat.whatsapp.com/ingles-pratica-diaria",
+                saved: false,
+                createdAt: 4,
+                comments: [
+                    { user: "Tiago Nogueira", text: "Perdi o medo de falar inglês graças aos desafios semanais!", time: "Há 2 dias" }
+                ]
+            },
+            {
+                id: 7,
+                name: "Empreendedores & E-commerce BR",
+                platform: "Facebook",
+                category: "Negócios & Empreendedorismo",
+                emoji: "💼",
+                colorBg: "from-blue-700 to-indigo-900",
+                description: "Comunidade no Facebook com mais de 45 mil lojistas discutindo Shopee, Mercado Livre, logística e tráfego pago.",
+                views: 19600,
+                author: "Lucas Mendes",
+                link: "https://facebook.com/groups/ecommerce-brasil-pro",
+                saved: false,
+                createdAt: 3,
+                comments: []
+            },
+            {
+                id: 8,
+                name: "UI/UX Design & Figma Brasil",
+                platform: "Discord",
+                category: "Tecnologia & Dev",
+                emoji: "🎨",
+                colorBg: "from-pink-500 to-rose-700",
+                description: "Compartilhe portfólios, design systems, feedbacks de interfaces e participe de desafios criativos quinzenais.",
+                views: 9420,
+                author: "Mariana Silva",
+                link: "https://discord.gg/uiux-figma-br",
+                saved: false,
+                createdAt: 2,
+                comments: [
+                    { user: "Larissa Dias", text: "A galera dá feedbacks muito construtivos nos portfólios.", time: "Há 6 horas" }
+                ]
+            },
+            {
+                id: 9,
+                name: "Materiais & Concursos Públicos",
+                platform: "Telegram",
+                category: "Educação",
+                emoji: "🎯",
+                colorBg: "from-cyan-600 to-blue-800",
+                description: "Resumos em PDF, editais verticalizados, simulados comentados e dicas de produtividade para concurseiros.",
+                views: 27100,
+                author: "Beatriz Almeida",
+                link: "https://t.me/concursos_materiais_pro",
+                saved: false,
+                createdAt: 1,
+                comments: [
+                    { user: "Renato Freitas", text: "Os resumos de Direito Constitucional salvaram minha prova!", time: "Há 1 dia" }
+                ]
+            }
+        ];
+
+        // Estado Atual dos Filtros
+        let currentState = {
+            platform: 'Todos',
+            category: 'Todos',
+            search: '',
+            sort: 'recent',
+            onlySaved: false,
+            activeCommentGroupId: null
+        };
+
+        // 2. INICIALIZAÇÃO & TEMA LIGHT/DARK
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderGroups();
+            setupEventListeners();
+            lucide.createIcons();
+        });
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('sociagroup-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('sociagroup-theme', isDark ? 'dark' : 'light');
+            showToast(isDark ? 'Modo Escuro ativado' : 'Modo Claro ativado');
+        });
+
+        // 3. RENDERIZAÇÃO DOS CARDS DE GRUPOS
+        function formatViews(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1).replace('.0', '') + 'k';
+            }
+            return num.toString();
+        }
+
+        function getPlatformBadgeStyle(platform) {
+            const styles = {
+                'WhatsApp': 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+                'Telegram': 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
+                'Discord': 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+                'Facebook': 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-500/30'
+            };
+            return styles[platform] || 'bg-slate-100 text-slate-700';
+        }
+
+        function renderGroups() {
+            const grid = document.getElementById('groupsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCounter = document.getElementById('resultsCounter');
+
+            // Filtragem
+            let filtered = groupsData.filter(group => {
+                const matchPlatform = currentState.platform === 'Todos' || group.platform === currentState.platform;
+                const matchCategory = currentState.category === 'Todos' || group.category === currentState.category;
+                const matchSaved = !currentState.onlySaved || group.saved;
+                const query = currentState.search.toLowerCase().trim();
+                const matchSearch = !query || 
+                    group.name.toLowerCase().includes(query) || 
+                    group.description.toLowerCase().includes(query) ||
+                    group.category.toLowerCase().includes(query) ||
+                    group.platform.toLowerCase().includes(query);
+
+                return matchPlatform && matchCategory && matchSaved && matchSearch;
+            });
+
+            // Ordenação
+            if (currentState.sort === 'views') {
+                filtered.sort((a, b) => b.views - a.views);
+            } else if (currentState.sort === 'comments') {
+                filtered.sort((a, b) => b.comments.length - a.comments.length);
+            } else {
+                filtered.sort((a, b) => b.createdAt - a.createdAt);
+            }
+
+            // Atualiza contador
+            resultsCounter.textContent = `Exibindo ${filtered.length} ${filtered.length === 1 ? 'grupo' : 'grupos'}`;
+
+            // Atualiza badge de salvos
+            const savedCount = groupsData.filter(g => g.saved).length;
+            document.getElementById('savedCountBadge').textContent = savedCount;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((group, index) => {
+                const authorInfo = usersData[group.author] || usersData["Mariana Silva"];
+                const platformBadge = getPlatformBadgeStyle(group.platform);
+                const delay = Math.min(index * 50, 400);
+
+                return `
+                <article style="animation-delay: ${delay}ms" class="group-card animate-fade-in-up flex flex-col justify-between bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-brand-500/60 shadow-sm hover:shadow-xl hover:shadow-brand-600/10 p-5 sm:p-6">
+                    
+                    <div>
+                        <!-- Topo do Card: Logo/Ícone + Badges + Salvar -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br ${group.colorBg} flex items-center justify-center text-2xl shadow-md shrink-0">
+                                    ${group.emoji}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${platformBadge}">
+                                            ${group.platform}
+                                        </span>
+                                        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                            • ${group.category}
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base sm:text-lg text-navy-900 dark:text-white leading-snug line-clamp-1">
+                                        ${group.name}
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <!-- Botão Salvar -->
+                            <button onclick="toggleSaveGroup(${group.id})" title="${group.saved ? 'Remover dos salvos' : 'Salvar grupo'}" class="p-2 rounded-xl text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-navy-800 transition-colors shrink-0 cursor-pointer">
+                                <i data-lucide="bookmark" class="w-4 h-4 ${group.saved ? 'fill-brand-600 text-brand-600' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Descrição -->
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-5">
+                            ${group.description}
+                        </p>
+                    </div>
+
+                    <div>
+                        <!-- Autor & Visualizações -->
+                        <div class="flex items-center justify-between py-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+                            <!-- Perfil Clicável -->
+                            <button onclick="openUserProfile('${group.author}')" class="flex items-center gap-2 group/author text-left hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">
+                                <img src="${authorInfo.avatar}" 
+                                     onerror="this.src='https://placehold.co/60x60/2563EB/FFFFFF?text=SG'"
+                                     alt="${group.author}" class="w-6 h-6 rounded-full object-cover ring-2 ring-transparent group-hover/author:ring-brand-500 transition-all">
+                                <span class="font-semibold text-slate-700 dark:text-slate-300 group-hover/author:text-brand-600 dark:group-hover/author:text-brand-400 truncate max-w-[130px]">
+                                    ${group.author}
+                                </span>
+                            </button>
+
+                            <!-- Contador de Visualizações -->
+                            <div class="flex items-center gap-1.5 font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-navy-800 px-2.5 py-1 rounded-lg">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
+                                <span>${formatViews(group.views)} views</span>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação: Comentários & Juntar-se -->
+                        <div class="grid grid-cols-12 gap-2.5 pt-2">
+                            <button onclick="openCommentsModal(${group.id})" class="col-span-5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                                <i data-lucide="message-square" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>${group.comments.length}</span>
+                                <span class="hidden sm:inline">Comentar</span>
+                            </button>
+
+                            <button onclick="openJoinModal(${group.id})" class="col-span-7 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-600/20 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                                <span>Juntar-se</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 4. FILTROS E BUSCA EM TEMPO REAL
+        function setupEventListeners() {
+            // Busca
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            searchInput.addEventListener('input', (e) => {
+                currentState.search = e.target.value;
+                clearBtn.classList.toggle('hidden', !currentState.search);
+                renderGroups();
+            });
+
+            // Botões de Plataforma
+            document.querySelectorAll('.platform-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentState.onlySaved = false;
+                    currentState.platform = btn.dataset.platform;
+                    updateActiveFilterButtons('.platform-btn', btn, 'bg-brand-600 text-white shadow-sm', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+                    renderGroups();
+                });
+            });
+
+            // Botões de Categoria
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentState.onlySaved = false;
+                    currentState.category = btn.dataset.category;
+                    updateActiveFilterButtons('.category-btn', btn, 'bg-navy-900 dark:bg-brand-600 text-white', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+                    renderGroups();
+                });
+            });
+
+            // Ordenação
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentState.sort = e.target.value;
+                renderGroups();
+            });
+
+            // Fechar dropdown ao clicar fora
+            document.addEventListener('click', (e) => {
+                const container = document.getElementById('profileDropdownContainer');
+                if (!container.contains(e.target)) {
+                    document.getElementById('profileDropdown').classList.add('hidden');
+                }
+            });
+        }
+
+        function updateActiveFilterButtons(selector, activeBtn, activeClasses, inactiveClasses) {
+            document.querySelectorAll(selector).forEach(b => {
+                b.className = b.className.replace(activeClasses, '').trim();
+                inactiveClasses.split(' ').forEach(cls => {
+                    if (!b.classList.contains(cls)) b.classList.add(cls);
+                });
+            });
+            inactiveClasses.split(' ').forEach(cls => activeBtn.classList.remove(cls));
+            activeClasses.split(' ').forEach(cls => activeBtn.classList.add(cls));
+        }
+
+        function quickPlatformFilter(platform) {
+            currentState.onlySaved = false;
+            currentState.platform = platform;
+            const targetBtn = document.querySelector(`.platform-btn[data-platform="${platform}"]`);
+            if (targetBtn) {
+                updateActiveFilterButtons('.platform-btn', targetBtn, 'bg-brand-600 text-white shadow-sm', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+            }
+            renderGroups();
+            document.getElementById('explorar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickCategoryFilter(category) {
+            currentState.onlySaved = false;
+            currentState.category = category;
+            const targetBtn = document.querySelector(`.category-btn[data-category="${category}"]`);
+            if (targetBtn) {
+                updateActiveFilterButtons('.category-btn', targetBtn, 'bg-navy-900 dark:bg-brand-600 text-white', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+            }
+            renderGroups();
+            document.getElementById('explorar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            currentState.search = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderGroups();
+        }
+
+        function resetAllFilters() {
+            currentState = { platform: 'Todos', category: 'Todos', search: '', sort: 'recent', onlySaved: false, activeCommentGroupId: null };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('sortSelect').value = 'recent';
+            
+            const allPlatBtn = document.querySelector('.platform-btn[data-platform="Todos"]');
+            const allCatBtn = document.querySelector('.category-btn[data-category="Todos"]');
+            updateActiveFilterButtons('.platform-btn', allPlatBtn, 'bg-brand-600 text-white shadow-sm', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+            updateActiveFilterButtons('.category-btn', allCatBtn, 'bg-navy-900 dark:bg-brand-600 text-white', 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+            
+            renderGroups();
+        }
+
+        function filterBySaved() {
+            document.getElementById('profileDropdown').classList.add('hidden');
+            currentState.onlySaved = !currentState.onlySaved;
+            renderGroups();
+            document.getElementById('explorar').scrollIntoView({ behavior: 'smooth' });
+            showToast(currentState.onlySaved ? 'Exibindo seus grupos salvos' : 'Exibindo todos os grupos');
+        }
+
+        function toggleSaveGroup(id) {
+            const group = groupsData.find(g => g.id === id);
+            if (group) {
+                group.saved = !group.saved;
+                renderGroups();
+                showToast(group.saved ? 'Grupo salvo nos seus favoritos!' : 'Removido dos grupos salvos');
+            }
+        }
+
+        // 5. MODAIS (PUBLICAR, COMENTÁRIOS, PERFIL PESSOAL, JUNTAR-SE)
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Modal Publicar Grupo
+        function openPublishModal() {
+            document.getElementById('profileDropdown').classList.add('hidden');
+            document.getElementById('publishModal').classList.remove('hidden');
+        }
+
+        function selectEmoji(btn, emoji) {
+            document.querySelectorAll('.emoji-opt').forEach(el => {
+                el.classList.remove('bg-brand-600', 'text-white');
+                el.classList.add('bg-slate-100', 'dark:bg-navy-800');
+            });
+            btn.classList.remove('bg-slate-100', 'dark:bg-navy-800');
+            btn.classList.add('bg-brand-600', 'text-white');
+            document.getElementById('newGroupEmoji').value = emoji;
+        }
+
+        function handlePublishGroup(e) {
+            e.preventDefault();
+            const name = document.getElementById('newGroupName').value.trim();
+            const platform = document.getElementById('newGroupPlatform').value;
+            const category = document.getElementById('newGroupCategory').value;
+            const emoji = document.getElementById('newGroupEmoji').value;
+            const link = document.getElementById('newGroupLink').value.trim();
+            const desc = document.getElementById('newGroupDesc').value.trim();
+
+            const newGroup = {
+                id: Date.now(),
+                name,
+                platform,
+                category,
+                emoji,
+                colorBg: "from-brand-600 to-navy-900",
+                description: desc,
+                views: 1,
+                author: "Mariana Silva",
+                link,
+                saved: false,
+                createdAt: groupsData.length + 10,
+                comments: []
+            };
+
+            groupsData.unshift(newGroup);
+            closeModal('publishModal');
+            document.getElementById('publishGroupForm').reset();
+            resetAllFilters();
+            showToast('Seu grupo foi publicado no topo da lista!');
+        }
+
+        // Modal Comentários
+        function openCommentsModal(groupId) {
+            const group = groupsData.find(g => g.id === groupId);
+            if (!group) return;
+
+            // Incrementa visualização ao interagir
+            group.views += 1;
+            renderGroups();
+
+            currentState.activeCommentGroupId = groupId;
+            document.getElementById('commentsModalTitle').textContent = `${group.emoji} ${group.name}`;
+            renderCommentsList(group);
+            document.getElementById('commentsModal').classList.remove('hidden');
+        }
+
+        function renderCommentsList(group) {
+            const list = document.getElementById('commentsList');
+            if (group.comments.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-8 text-slate-400 text-sm">
+                        Nenhum comentário ainda. Seja o primeiro a avaliar este grupo!
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = group.comments.map(c => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold text-navy-900 dark:text-white">${c.user}</span>
+                        <span class="text-[11px] text-slate-400">${c.time}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function handleAddComment(e) {
+            e.preventDefault();
+            const input = document.getElementById('newCommentInput');
+            const text = input.value.trim();
+            if (!text || !currentState.activeCommentGroupId) return;
+
+            const group = groupsData.find(g => g.id === currentState.activeCommentGroupId);
+            if (group) {
+                group.comments.unshift({
+                    user: "Mariana Silva (Você)",
+                    text,
+                    time: "Agora mesmo"
+                });
+                input.value = '';
+                renderCommentsList(group);
+                renderGroups();
+                showToast('Comentário publicado!');
+            }
+        }
+
+        // Modal Perfil Pessoal
+        function openUserProfile(authorName) {
+            document.getElementById('profileDropdown').classList.add('hidden');
+            const profile = usersData[authorName] || usersData["Mariana Silva"];
+            const userGroups = groupsData.filter(g => g.author === authorName);
+            const totalViews = userGroups.reduce((acc, g) => acc + g.views, 0);
+
+            document.getElementById('profileModalAvatar').src = profile.avatar;
+            document.getElementById('profileModalName').textContent = authorName;
+            document.getElementById('profileModalRole').textContent = profile.role;
+            document.getElementById('profileModalBio').textContent = profile.bio;
+            document.getElementById('profileStatGroups').textContent = userGroups.length;
+            document.getElementById('profileStatViews').textContent = formatViews(totalViews);
+            document.getElementById('profileStatRating').textContent = profile.rating;
+
+            const userGroupsList = document.getElementById('profileUserGroups');
+            userGroupsList.innerHTML = userGroups.map(g => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-100 dark:border-slate-700/70">
+                    <div class="flex items-center gap-2.5 truncate">
+                        <span class="text-lg">${g.emoji}</span>
+                        <div class="truncate">
+                            <p class="text-xs font-bold text-navy-900 dark:text-white truncate">${g.name}</p>
+                            <p class="text-[10px] text-slate-400">${g.platform} • ${formatViews(g.views)} views</p>
+                        </div>
+                    </div>
+                    <button onclick="closeModal('profileModal'); openJoinModal(${g.id})" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">
+                        Entrar
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('profileModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Modal Juntar-se ao Grupo
+        function openJoinModal(groupId) {
+            const group = groupsData.find(g => g.id === groupId);
+            if (!group) return;
+
+            // Incrementa contador de visualizações ao clicar em Juntar-se
+            group.views += 1;
+            renderGroups();
+
+            document.getElementById('joinModalIcon').textContent = group.emoji;
+            document.getElementById('joinModalPlatform').textContent = group.platform;
+            document.getElementById('joinModalTitle').textContent = group.name;
+            document.getElementById('joinModalLinkInput').value = group.link;
+            document.getElementById('joinModalDirectBtn').href = group.link;
+
+            document.getElementById('joinModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function copyInviteLink() {
+            const input = document.getElementById('joinModalLinkInput');
+            input.select();
+            document.execCommand('copy');
+            showToast('Link de convite copiado!');
+        }
+
+        // 6. SEÇÃO DE NOTIFICAÇÕES (E-MAIL OU WHATSAPP)
+        let notifyChannel = 'email';
+
+        function setNotifyChannel(channel) {
+            notifyChannel = channel;
+            const emailBtn = document.getElementById('channelEmailBtn');
+            const whatsappBtn = document.getElementById('channelWhatsappBtn');
+            const label = document.getElementById('notifyInputLabel');
+            const input = document.getElementById('notifyContactInput');
+
+            if (channel === 'email') {
+                emailBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow transition-all flex items-center justify-center gap-2 cursor-pointer";
+                whatsappBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer";
+                label.textContent = "Seu melhor e-mail";
+                input.type = "email";
+                input.placeholder = "voce@exemplo.com";
+            } else {
+                whatsappBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition-all flex items-center justify-center gap-2 cursor-pointer";
+                emailBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer";
+                label.textContent = "Seu número de WhatsApp (com DDD)";
+                input.type = "tel";
+                input.placeholder = "+55 (11) 99999-9999";
+            }
+            input.value = '';
+        }
+
+        function handleNotificationSubmit(e) {
+            e.preventDefault();
+            const contact = document.getElementById('notifyContactInput').value.trim();
+            const checkedBoxes = Array.from(document.querySelectorAll('#notifyCategories input:checked')).map(cb => cb.value);
+
+            if (checkedBoxes.length === 0) {
+                showToast('Selecione pelo menos uma categoria de interesse!');
+                return;
+            }
+
+            const banner = document.getElementById('notifySuccessBanner');
+            const detail = document.getElementById('notifySuccessDetail');
+            const canalTexto = notifyChannel === 'email' ? `o e-mail ${contact}` : `o WhatsApp ${contact}`;
+            
+            detail.textContent = `Enviaremos alertas para ${canalTexto} sobre: ${checkedBoxes.join(', ')}.`;
+            banner.classList.remove('hidden');
+            document.getElementById('notifyContactInput').value = '';
+            showToast('Alertas ativados com sucesso!');
+        }
+
+        // 7. TOAST FEEDBACK
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

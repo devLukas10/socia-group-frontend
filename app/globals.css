@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+
+
+
+
+@theme {
+  --color-navy-800: #1E293B;
+  --color-navy-900: #0F172A;
+  --color-navy-950: #0A1128;
+  --color-brand-50: #EFF6FF;
+  --color-brand-100: #DBEAFE;
+  --color-brand-500: #3B82F6;
+  --color-brand-600: #2563EB;
+  --color-brand-700: #1D4ED8;
+  --animate-fade-in-up: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(43px) };
+  100% { opacity: 1; transform: translateY(0) };
+};
+@keyframes scaleIn {
+  0% { opacity: '0'; transform: scale(0.95) };
+  100% { opacity: '1'; transform: scale(1) };
+};
+@keyframes float {
+  0%, 100% { transform: translateY(0px) };
+  50% { transform: translateY(-10px) };
+}
+
+@font-face {
+  font-family: 'righteous_18';
+  src: url('../assets/fonts/Righteous-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'inter_18';
+  src: url('../assets/fonts/Inter_18pt-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'inter_18_semibold';
+  src: url('../assets/fonts/Inter_18pt-SemiBold.ttf') format('truetype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'inter_18_bold';
+  src: url('../assets/fonts/Inter_18pt-Bold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'inter_24';
+  src: url('../assets/fonts/Inter_24pt-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'inter_24_bold';
+  src: url('../assets/fonts/Inter_24pt-ExtraBold.ttf') format('truetype');
+  font-weight: 400;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "inter_18";
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+
+
+.glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animação fluida estilo Framer Motion nos cards */
+        .group-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
+        }
+        .group-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Esconder scrollbar horizontal em filtros mobile mantendo rolagem */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Padrão de pontos decorativo no Hero */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+        }
